@@ -1,0 +1,702 @@
+ <!doctype html>
+<html lang="en-ZA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#24543b">
+  <meta name="description" content="Fresh brown and white bread from Phatsisi Kasi Style Bakery in Zone 5, Ficksburg. Order for collection or nearby delivery.">
+  <title>Phatsisi Kasi Style Bakery | Ficksburg</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --green: #24543b;
+      --green-dark: #183b2a;
+      --green-light: #36734e;
+      --cream: #fffaf0;
+      --gold: #e6b85c;
+      --ink: #243129;
+      --muted: #68746b;
+      --white: #fff;
+      --line: #e9eadf;
+      --danger: #9b2c2c;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font: 16px/1.55 Arial, Helvetica, sans-serif;
+    }
+    a { color: inherit; }
+    button, input, select, textarea { font: inherit; }
+    button {
+      border: 0;
+      border-radius: 999px;
+      padding: 11px 17px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button:focus-visible, a:focus-visible, input:focus-visible,
+    select:focus-visible, textarea:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 3px;
+    }
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 6%;
+      color: var(--white);
+      background: var(--green);
+      box-shadow: 0 3px 14px #173b2928;
+    }
+    .brand { font-size: 1.15rem; font-weight: 800; }
+    .brand span { color: var(--gold); }
+    nav { display: flex; flex-wrap: wrap; gap: 18px; }
+    nav a { color: var(--white); text-decoration: none; font-weight: 700; }
+    .cart-button { background: var(--gold); color: #342817; }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      align-items: center;
+      gap: 35px;
+      padding: 68px 6% 60px;
+      color: var(--white);
+      background: linear-gradient(110deg, #173b2b, #2f6847 62%, #63805b);
+    }
+    .eyebrow {
+      color: #f2ce83;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .hero h1 {
+      max-width: 720px;
+      margin: 12px 0 18px;
+      font-size: clamp(2.4rem, 5vw, 4.6rem);
+      line-height: 1.04;
+    }
+    .hero p { max-width: 580px; color: #edf4ed; font-size: 1.08rem; }
+    .hero-art {
+      display: grid;
+      min-height: 260px;
+      place-items: center;
+      border: 1px solid #ffffff35;
+      border-radius: 28px;
+      background: linear-gradient(145deg, #f6dfb5, #c98b4d);
+      box-shadow: 0 20px 45px #102d2070;
+      font-size: 6rem;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+    .primary { background: var(--gold); color: #2f291c; }
+    .secondary { border: 1px solid #ffffff80; background: #ffffff18; color: white; }
+    section { padding: 54px 6%; }
+    .section-head { max-width: 680px; margin: 0 auto 30px; text-align: center; }
+    .section-head h2 { margin: 0 0 8px; color: var(--green); font-size: 2rem; }
+    .section-head p { margin: 0; color: var(--muted); }
+    .deal {
+      max-width: 900px;
+      margin: 0 auto 24px;
+      padding: 16px 20px;
+      border: 1px solid #ead7a9;
+      border-radius: 16px;
+      background: #f8efd9;
+      color: #5e5238;
+      text-align: center;
+    }
+    .products {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+      max-width: 900px;
+      margin: auto;
+    }
+    .product {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: white;
+      box-shadow: 0 8px 28px #183c2410;
+    }
+    .product-art {
+      display: grid;
+      height: 175px;
+      place-items: center;
+      background: linear-gradient(135deg, #f6e7c9, #ead0a5);
+      font-size: 5rem;
+    }
+    .product:nth-child(2) .product-art {
+      background: linear-gradient(135deg, #f3e1bf, #d9b17b);
+    }
+    .product-info { padding: 20px; }
+    .product-info h3 { margin: 0 0 5px; color: var(--green); font-size: 1.25rem; }
+    .product-info p { margin: 0 0 14px; color: var(--muted); }
+    .product-bottom { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .price { font-size: 1.3rem; font-weight: 800; }
+    .add-button { background: var(--green); color: white; }
+    .catalogue, .info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      max-width: 1000px;
+      margin: auto;
+    }
+    .info-card {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: white;
+      text-align: center;
+    }
+    .info-card .emoji { font-size: 2rem; }
+    .info-card h3 { margin: 8px 0 4px; color: var(--green); }
+    .info-card p { margin: 0; color: var(--muted); }
+    .quote-panel {
+      max-width: 760px;
+      margin: 28px auto 0;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: white;
+    }
+    .quote-panel h3 { margin-top: 0; color: var(--green); }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .field { display: grid; gap: 6px; }
+    .field.full { grid-column: 1 / -1; }
+    label { font-weight: 700; }
+    input, select, textarea {
+      width: 100%;
+      min-width: 0;
+      padding: 11px 12px;
+      border: 1px solid #cbd3ca;
+      border-radius: 10px;
+      background: white;
+      color: var(--ink);
+    }
+    textarea { min-height: 90px; resize: vertical; }
+    .form-submit { margin-top: 16px; background: var(--green); color: white; }
+    .notice { max-width: 900px; margin: 24px auto 0; color: var(--muted); font-size: .92rem; text-align: center; }
+    footer { padding: 30px 6%; background: var(--green-dark); color: #e9f0e9; text-align: center; }
+    footer p { margin: 5px; }
+    .small { color: var(--muted); font-size: .85rem; }
+    footer .small { color: #d3ded4; }
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: none;
+      justify-content: flex-end;
+      background: #101b14a8;
+    }
+    .overlay.open { display: flex; }
+    .drawer {
+      width: min(480px, 100%);
+      height: 100%;
+      overflow: auto;
+      padding: 24px;
+      background: var(--cream);
+      box-shadow: -10px 0 35px #0002;
+    }
+    .drawer-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .drawer h2 { color: var(--green); }
+    .close-button { background: #e9eadf; color: var(--ink); }
+    .cart-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 0;
+      border-bottom: 1px solid #ddd;
+    }
+    .qty { display: flex; align-items: center; gap: 9px; }
+    .qty button { padding: 5px 10px; background: #e6eddf; color: var(--green); }
+    .empty { padding: 24px 0; color: var(--muted); }
+    .total { display: flex; justify-content: space-between; gap: 12px; margin: 18px 0; font-size: 1.2rem; font-weight: 800; }
+    .checkout-button { width: 100%; background: var(--green); color: white; }
+    .cart-form { display: grid; gap: 12px; margin-top: 18px; }
+    .cart-form[hidden] { display: none; }
+    .message { min-height: 1.3em; color: var(--danger); font-size: .9rem; }
+    @media (max-width: 700px) {
+      .site-header { flex-wrap: wrap; }
+      nav { order: 3; width: 100%; justify-content: center; gap: 14px; }
+      .hero { grid-template-columns: 1fr; padding-top: 48px; }
+      .hero-art { min-height: 180px; font-size: 4.5rem; }
+      .products, .catalogue, .info-grid, .form-grid { grid-template-columns: 1fr; }
+      .product-art { height: 150px; }
+      .field.full { grid-column: auto; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">Phatsisi <span>Kasi Style Bakery</span></div>
+    <nav aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#bread">Our bread</a>
+      <a href="#catalogue">Catalogue</a>
+      <a href="#delivery">Delivery</a>
+    </nav>
+    <button class="cart-button" id="openCartButton" type="button">Cart (<span id="cartCount">0</span>)</button>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div>
+        <div class="eyebrow">Freshly baked in Ficksburg</div>
+        <h1>A little freshness in every loaf.</h1>
+        <p>Your local bread stop in Zone 5. Choose brown or white bread, add it to your cart and arrange collection or nearby delivery.</p>
+        <p><strong>Call us:</strong> <a href="tel:+27797875765">079 787 5765</a> · <a href="https://wa.me/27797875765" target="_blank" rel="noopener noreferrer">WhatsApp us</a></p>
+        <div class="hero-actions">
+          <a href="#bread"><button class="primary" type="button">Shop bread</button></a>
+          <a href="#delivery"><button class="secondary" type="button">Delivery details</button></a>
+        </div>
+      </div>
+      <div class="hero-art" role="img" aria-label="Illustration of a fresh loaf of bread">🍞</div>
+    </section>
+
+    <section id="bread">
+      <div class="section-head">
+        <h2>Fresh from our bakery</h2>
+        <p>Simple everyday favourites at friendly local prices.</p>
+      </div>
+      <div class="deal"><strong>Special deal:</strong> Any 10 loaves for R100. Mix brown and white bread.</div>
+      <div class="products">
+        <article class="product">
+          <div class="product-art" role="img" aria-label="Brown bread illustration">🍞</div>
+          <div class="product-info">
+            <h3>Brown Bread</h3>
+            <p>A tasty everyday loaf, perfect for breakfast, lunch and supper.</p>
+            <div class="product-bottom">
+              <span class="price">R11.00</span>
+              <button class="add-button" type="button" data-add="brown">Add to cart</button>
+            </div>
+          </div>
+        </article>
+        <article class="product">
+          <div class="product-art" role="img" aria-label="White bread illustration">🥖</div>
+          <div class="product-info">
+            <h3>White Bread</h3>
+            <p>A soft, classic loaf for sandwiches and family meals.</p>
+            <div class="product-bottom">
+              <span class="price">R11.00</span>
+              <button class="add-button" type="button" data-add="white">Add to cart</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="notice">Prices are per loaf. The 10-loaf offer applies to any mix of brown and white bread.</p>
+    </section>
+
+    <section id="catalogue">
+      <div class="section-head">
+        <h2>Our catalogue</h2>
+        <p>Fresh bread for families and for businesses.</p>
+      </div>
+      <div class="catalogue">
+        <article class="info-card"><div class="emoji">🍞</div><h3>Brown Bread</h3><p>Everyday loaf, baked fresh daily</p><strong>R11.00</strong></article>
+        <article class="info-card"><div class="emoji">🥖</div><h3>White Bread</h3><p>Soft classic loaf, baked fresh daily</p><strong>R11.00</strong></article>
+        <article class="info-card"><div class="emoji">🎉</div><h3>10-loaf deal</h3><p>Any 10 loaves, brown and white mixed</p><strong>R100.00</strong></article>
+      </div>
+
+      <div class="quote-panel">
+        <h3>Bulk orders for businesses</h3>
+        <p>For cafés, shops, schools, restaurants, caterers and anyone buying bread in bulk. Tell us what you need and the bakery will send you a quote.</p>
+        <form id="quoteForm">
+          <div class="form-grid">
+            <div class="field"><label for="businessName">Business name</label><input id="businessName" name="businessName" required maxlength="100"></div>
+            <div class="field"><label for="contactPerson">Contact person</label><input id="contactPerson" name="contactPerson" required maxlength="100"></div>
+            <div class="field"><label for="quotePhone">Phone number</label><input id="quotePhone" name="phone" type="tel" required maxlength="25"></div>
+            <div class="field"><label for="businessAddress">Business address</label><input id="businessAddress" name="address" required maxlength="180"></div>
+            <div class="field"><label for="brownBulk">Brown loaves per delivery</label><input id="brownBulk" name="brown" type="number" min="0" max="10000" step="1" value="0" required></div>
+            <div class="field"><label for="whiteBulk">White loaves per delivery</label><input id="whiteBulk" name="white" type="number" min="0" max="10000" step="1" value="0" required></div>
+            <div class="field full"><label for="frequency">How often?</label><input id="frequency" name="frequency" placeholder="For example, Monday to Friday" required maxlength="120"></div>
+          </div>
+          <button class="form-submit" type="submit">Request a quote on WhatsApp</button>
+          <p class="small">Bulk prices, delivery fees and payment terms are confirmed by the bakery in your quote.</p>
+          <p class="message" id="quoteMessage" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <section id="delivery">
+      <div class="section-head">
+        <h2>Visit or get it delivered</h2>
+        <p>Your neighbourhood bakery, serving Ficksburg.</p>
+      </div>
+      <div class="info-grid">
+        <article class="info-card"><div class="emoji">📍</div><h3>Find us</h3><p>Zone 5, Ficksburg 9730<br>South Africa</p></article>
+        <article class="info-card"><div class="emoji">📞</div><h3>Call or WhatsApp</h3><p><a href="tel:+27797875765">079 787 5765</a><br><a href="https://wa.me/27797875765" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a></p></article>
+        <article class="info-card"><div class="emoji">🕕</div><h3>Opening hours</h3><p>Every day<br>06:00–20:00</p></article>
+        <article class="info-card"><div class="emoji">🛵</div><h3>Nearby delivery</h3><p>Monday to Saturday<br>R2.50</p></article>
+        <article class="info-card"><div class="emoji">🏪</div><h3>Collection</h3><p>Zone 5, Ficksburg<br>Free collection</p></article>
+        <article class="info-card"><div class="emoji">📦</div><h3>Business supply</h3><p>Bulk orders welcome<br>Request a quote</p></article>
+      </div>
+      <p class="notice">The R2.50 delivery fee applies to nearby customers. Please confirm that your address is within the delivery area when ordering. Delivery is not available on Sundays; collection remains available.</p>
+    </section>
+  </main>
+
+  <footer>
+    <strong>Phatsisi Kasi Style Bakery</strong>
+    <p>Fresh bread. Local goodness.</p>
+    <p>Zone 5, Ficksburg 9730, South Africa · 06:00–20:00</p>
+    <p>Call or WhatsApp: <a href="tel:+27797875765">079 787 5765</a> · <a href="https://wa.me/27797875765" target="_blank" rel="noopener noreferrer">WhatsApp</a></p>
+    <p class="small">Orders are confirmed by the bakery. Pay on delivery or when collecting.</p>
+  </footer>
+
+  <div class="overlay" id="cartOverlay" role="dialog" aria-modal="true" aria-labelledby="cartTitle" aria-hidden="true">
+    <aside class="drawer">
+      <div class="drawer-head">
+        <h2 id="cartTitle">Your cart</h2>
+        <button class="close-button" id="closeCartButton" type="button">Close</button>
+      </div>
+      <p class="small">Any 10 loaves cost R100. You can mix brown and white bread.</p>
+      <div id="cartItems" aria-live="polite"></div>
+      <div class="total"><span>Subtotal</span><span id="cartSubtotal">R0.00</span></div>
+      <div class="total"><span>10-loaf deal savings</span><span id="cartSavings">R0.00</span></div>
+      <form class="cart-form" id="checkoutForm" hidden>
+        <div class="field">
+          <label for="customerName">Your name</label>
+          <input id="customerName" name="customerName" required maxlength="100" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="customerPhone">Phone number</label>
+          <input id="customerPhone" name="customerPhone" type="tel" required maxlength="25" autocomplete="tel">
+        </div>
+        <div class="field">
+          <label for="fulfilment">Delivery or collection</label>
+          <select id="fulfilment" name="fulfilment" required>
+            <option value="collect">Collect – free</option>
+            <option value="delivery">Nearby delivery – R2.50</option>
+          </select>
+        </div>
+        <div class="field" id="addressField" hidden>
+          <label for="deliveryAddress">Delivery address</label>
+          <textarea id="deliveryAddress" name="deliveryAddress" maxlength="300" autocomplete="street-address"></textarea>
+        </div>
+        <div class="field">
+          <label for="paymentMethod">How will you pay?</label>
+          <select id="paymentMethod" name="paymentMethod" required>
+            <option value="Pay on delivery or collect">Pay on delivery or collect</option>
+          </select>
+        </div>
+        <p class="small" id="deliveryHint">Delivery is available Monday to Saturday for nearby addresses only. The bakery will confirm your order.</p>
+        <p class="message" id="checkoutMessage" role="status" aria-live="polite"></p>
+        <button class="checkout-button" type="submit">Send order on WhatsApp</button>
+      </form>
+      <button class="checkout-button" id="startCheckoutButton" type="button">Continue to order</button>
+      <p class="small">Online payment is not enabled. Your order will be sent to the bakery on WhatsApp for confirmation.</p>
+    </aside>
+  </div>
+
+  <script>
+    "use strict";
+
+    const BUSINESS_WHATSAPP = "27797875765";
+    const DELIVERY_FEE_CENTS = 250;
+    const LOAF_PRICE_CENTS = 1100;
+    const DEAL_SIZE = 10;
+    const DEAL_PRICE_CENTS = 10000;
+    const STORAGE_KEY = "phatsisi-bakery-cart-v1";
+    const PRODUCTS = Object.freeze({
+      brown: { name: "Brown Bread", priceCents: LOAF_PRICE_CENTS },
+      white: { name: "White Bread", priceCents: LOAF_PRICE_CENTS }
+    });
+
+    const elements = {
+      cartCount: document.getElementById("cartCount"),
+      cartOverlay: document.getElementById("cartOverlay"),
+      cartItems: document.getElementById("cartItems"),
+      cartSubtotal: document.getElementById("cartSubtotal"),
+      cartSavings: document.getElementById("cartSavings"),
+      checkoutForm: document.getElementById("checkoutForm"),
+      startCheckoutButton: document.getElementById("startCheckoutButton"),
+      fulfilment: document.getElementById("fulfilment"),
+      addressField: document.getElementById("addressField"),
+      deliveryAddress: document.getElementById("deliveryAddress"),
+      checkoutMessage: document.getElementById("checkoutMessage")
+    };
+
+    function readCart() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+        const clean = { brown: 0, white: 0 };
+        for (const key of Object.keys(clean)) {
+          const value = Number(saved?.[key]);
+          if (Number.isSafeInteger(value) && value > 0 && value <= 10000) {
+            clean[key] = value;
+          }
+        }
+        return clean;
+      } catch {
+        return { brown: 0, white: 0 };
+      }
+    }
+
+    let cart = readCart();
+
+    function saveCart() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
+      } catch {
+        // The cart still works for this page session if browser storage is unavailable.
+      }
+    }
+
+    function money(cents) {
+      return "R" + (cents / 100).toFixed(2);
+    }
+
+    function itemCount() {
+      return cart.brown + cart.white;
+    }
+
+    function calculateTotals() {
+      const count = itemCount();
+      const dealCount = Math.floor(count / DEAL_SIZE);
+      const regularCount = count % DEAL_SIZE;
+      const subtotalCents = count * LOAF_PRICE_CENTS;
+      const savingsCents = dealCount * (DEAL_SIZE * LOAF_PRICE_CENTS - DEAL_PRICE_CENTS);
+      return {
+        count,
+        subtotalCents,
+        savingsCents,
+        breadTotalCents: subtotalCents - savingsCents,
+        dealCount,
+        regularCount
+      };
+    }
+
+    function addToCart(productKey) {
+      if (!Object.hasOwn(PRODUCTS, productKey)) return;
+      if (cart[productKey] >= 10000) {
+        window.alert("You have reached the maximum quantity for this item.");
+        return;
+      }
+      cart[productKey] += 1;
+      saveCart();
+      renderCart();
+    }
+
+    function changeQuantity(productKey, delta) {
+      if (!Object.hasOwn(PRODUCTS, productKey) || !Number.isInteger(delta)) return;
+      cart[productKey] = Math.max(0, Math.min(10000, cart[productKey] + delta));
+      saveCart();
+      renderCart();
+    }
+
+    function renderCart() {
+      const count = itemCount();
+      const totals = calculateTotals();
+      elements.cartCount.textContent = String(count);
+      elements.cartItems.replaceChildren();
+
+      if (count === 0) {
+        const empty = document.createElement("p");
+        empty.className = "empty";
+        empty.textContent = "Your cart is empty. Add a loaf to get started.";
+        elements.cartItems.append(empty);
+      } else {
+        for (const key of Object.keys(PRODUCTS)) {
+          const quantity = cart[key];
+          if (!quantity) continue;
+
+          const row = document.createElement("div");
+          row.className = "cart-line";
+
+          const description = document.createElement("div");
+          const name = document.createElement("strong");
+          name.textContent = PRODUCTS[key].name;
+          const price = document.createElement("div");
+          price.textContent = money(PRODUCTS[key].priceCents) + " each";
+          description.append(name, price);
+
+          const controls = document.createElement("div");
+          controls.className = "qty";
+
+          const decrease = document.createElement("button");
+          decrease.type = "button";
+          decrease.textContent = "−";
+          decrease.setAttribute("aria-label", "Remove one " + PRODUCTS[key].name);
+          decrease.addEventListener("click", () => changeQuantity(key, -1));
+
+          const quantityText = document.createElement("strong");
+          quantityText.textContent = String(quantity);
+          quantityText.setAttribute("aria-label", "Quantity");
+
+          const increase = document.createElement("button");
+          increase.type = "button";
+          increase.textContent = "+";
+          increase.setAttribute("aria-label", "Add one " + PRODUCTS[key].name);
+          increase.addEventListener("click", () => changeQuantity(key, 1));
+
+          controls.append(decrease, quantityText, increase);
+          row.append(description, controls);
+          elements.cartItems.append(row);
+        }
+      }
+
+      elements.cartSubtotal.textContent = money(totals.breadTotalCents);
+      elements.cartSavings.textContent = "−" + money(totals.savingsCents);
+      elements.startCheckoutButton.disabled = count === 0;
+      elements.startCheckoutButton.style.opacity = count === 0 ? ".55" : "1";
+    }
+
+    function isSunday() {
+      return new Date().getDay() === 0;
+    }
+
+    function updateFulfilmentFields() {
+      const deliverySelected = elements.fulfilment.value === "delivery";
+      elements.addressField.hidden = !deliverySelected;
+      elements.deliveryAddress.required = deliverySelected;
+
+      const deliveryOption = elements.fulfilment.querySelector('option[value="delivery"]');
+      deliveryOption.disabled = isSunday();
+
+      if (isSunday() && deliverySelected) {
+        elements.fulfilment.value = "collect";
+      }
+      if (isSunday()) {
+        document.getElementById("deliveryHint").textContent =
+          "Delivery is unavailable on Sundays. Please choose free collection.";
+      } else {
+        document.getElementById("deliveryHint").textContent =
+          "Nearby delivery is R2.50, Monday to Saturday. The bakery will confirm that your address is in range.";
+      }
+      elements.addressField.hidden = elements.fulfilment.value !== "delivery";
+      elements.deliveryAddress.required = elements.fulfilment.value === "delivery";
+    }
+
+    function openCart() {
+      renderCart();
+      elements.cartOverlay.classList.add("open");
+      elements.cartOverlay.setAttribute("aria-hidden", "false");
+      document.getElementById("closeCartButton").focus();
+    }
+
+    function closeCart() {
+      elements.cartOverlay.classList.remove("open");
+      elements.cartOverlay.setAttribute("aria-hidden", "true");
+      document.getElementById("openCartButton").focus();
+    }
+
+    document.querySelectorAll("[data-add]").forEach(button => {
+      button.addEventListener("click", () => addToCart(button.dataset.add));
+    });
+    document.getElementById("openCartButton").addEventListener("click", openCart);
+    document.getElementById("closeCartButton").addEventListener("click", closeCart);
+    elements.cartOverlay.addEventListener("click", event => {
+      if (event.target === elements.cartOverlay) closeCart();
+    });
+    elements.startCheckoutButton.addEventListener("click", () => {
+      if (itemCount() === 0) return;
+      elements.checkoutForm.hidden = false;
+      elements.startCheckoutButton.hidden = true;
+      updateFulfilmentFields();
+      document.getElementById("customerName").focus();
+    });
+    elements.fulfilment.addEventListener("change", updateFulfilmentFields);
+
+    elements.checkoutForm.addEventListener("submit", event => {
+      event.preventDefault();
+      elements.checkoutMessage.textContent = "";
+
+      if (!elements.checkoutForm.reportValidity()) return;
+      if (itemCount() === 0) {
+        elements.checkoutMessage.textContent = "Your cart is empty.";
+        return;
+      }
+
+      const form = new FormData(elements.checkoutForm);
+      const fulfilment = String(form.get("fulfilment"));
+      if (fulfilment === "delivery" && isSunday()) {
+        elements.checkoutMessage.textContent = "Delivery is unavailable on Sundays. Please choose collection.";
+        updateFulfilmentFields();
+        return;
+      }
+
+      const totals = calculateTotals();
+      const deliveryCents = fulfilment === "delivery" ? DELIVERY_FEE_CENTS : 0;
+      const finalTotal = totals.breadTotalCents + deliveryCents;
+      const lines = [
+        "ORDER – Phatsisi Kasi Style Bakery",
+        "Name: " + String(form.get("customerName")).trim(),
+        "Phone: " + String(form.get("customerPhone")).trim(),
+        "Order:"
+      ];
+
+      for (const key of Object.keys(PRODUCTS)) {
+        if (cart[key] > 0) {
+          lines.push(PRODUCTS[key].name + ": " + cart[key]);
+        }
+      }
+      lines.push(
+        "10-loaf deals: " + totals.dealCount,
+        "Bread total: " + money(totals.breadTotalCents),
+        "Delivery/collection: " + (fulfilment === "delivery" ? "Nearby delivery – " + money(DELIVERY_FEE_CENTS) : "Collection – Free")
+      );
+      if (fulfilment === "delivery") {
+        lines.push("Delivery address: " + String(form.get("deliveryAddress")).trim());
+      }
+      lines.push(
+        "Payment: " + String(form.get("paymentMethod")),
+        "TOTAL: " + money(finalTotal),
+        "Please confirm availability and the order."
+      );
+
+      const url = "https://wa.me/" + BUSINESS_WHATSAPP + "?text=" + encodeURIComponent(lines.join("\n"));
+      window.open(url, "_blank", "noopener,noreferrer");
+    });
+
+    document.getElementById("quoteForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      if (!form.reportValidity()) return;
+
+      const data = new FormData(form);
+      const brown = Number(data.get("brown"));
+      const white = Number(data.get("white"));
+      if (brown + white < 1) {
+        document.getElementById("quoteMessage").textContent = "Please enter at least one loaf.";
+        return;
+      }
+
+      const message = [
+        "BULK QUOTE REQUEST – Phatsisi Kasi Style Bakery",
+        "Business: " + String(data.get("businessName")).trim(),
+        "Contact: " + String(data.get("contactPerson")).trim(),
+        "Phone: " + String(data.get("phone")).trim(),
+        "Address: " + String(data.get("address")).trim(),
+        "Brown loaves per delivery: " + brown,
+        "White loaves per delivery: " + white,
+        "Frequency: " + String(data.get("frequency")).trim(),
+        "Please send me a bulk quote."
+      ].join("\n");
+
+      const url = "https://wa.me/" + BUSINESS_WHATSAPP + "?text=" + encodeURIComponent(message);
+      window.open(url, "_blank", "noopener,noreferrer");
+      document.getElementById("quoteMessage").textContent =
+        "Your quote request has been prepared in WhatsApp. Please send it there to contact the bakery.";
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && elements.cartOverlay.classList.contains("open")) {
+        closeCart();
+      }
+    });
+
+    renderCart();
+    updateFulfilmentFields();
+  </script>
+</body>
+</html>
